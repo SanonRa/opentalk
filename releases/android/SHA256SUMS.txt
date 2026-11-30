@@ -1,0 +1,2 @@
+9fbac7df2eb4f0b25882c1ab8be355241f4af1c70609fdfa487bceccc69adfa5  OpenTalk-Phase2-debug-frozen.apk
+e648435e56d604b6d89b608a2c597722f2356eb7e8504061fb7ac0641047d3b4  opentalk-phase2-stage1.4.4-frozen-source.zip

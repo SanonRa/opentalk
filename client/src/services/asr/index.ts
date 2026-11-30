@@ -1,31 +1,20 @@
-// Copyright (c) 2026. All rights reserved.
+import { AsrProviderMode } from '../../types/asr';
+import { BrowserSpeechAsrProvider, getSpeechRecognitionConstructor } from './BrowserSpeechAsrProvider';
 
-import { AsrProvider, AsrProviderAvailability, AsrProviderMode } from '../../types/asr';
-import { CloudProxyAsrProvider, fetchBackendProviders } from './CloudProxyAsrProvider';
-import { WebSpeechAsrProvider } from './WebSpeechAsrProvider';
+export { BrowserSpeechAsrProvider, getSpeechRecognitionConstructor };
 
-export { fetchBackendProviders };
-
-export function createAsrProvider(mode: AsrProviderMode): AsrProvider {
-  switch (mode) {
-    case 'cloud-sarvam':
-      return new CloudProxyAsrProvider('cloud-sarvam', 'Cloud Proxy — Sarvam AI');
-    case 'cloud-deepgram':
-      return new CloudProxyAsrProvider('cloud-deepgram', 'Cloud Proxy — Deepgram');
-    case 'browser-fallback':
-      return new WebSpeechAsrProvider();
-    case 'cloud-auto':
-    default:
-      return new CloudProxyAsrProvider('cloud-auto', 'Cloud Proxy (Auto)');
-  }
+export function isBrowserSpeechSupported(): boolean {
+  return getSpeechRecognitionConstructor() !== null;
 }
 
-export async function checkAllProvidersAvailability(): Promise<AsrProviderAvailability[]> {
-  const modes: AsrProviderMode[] = [
-    'cloud-auto',
-    'cloud-sarvam',
-    'cloud-deepgram',
-    'browser-fallback',
-  ];
-  return Promise.all(modes.map((mode) => createAsrProvider(mode).checkAvailability()));
+export function getDefaultAsrProviderMode(): AsrProviderMode {
+  return 'browser-speech';
+}
+
+export function createAsrProvider(): BrowserSpeechAsrProvider {
+  return new BrowserSpeechAsrProvider();
+}
+
+export async function checkAllProvidersAvailability() {
+  return [await createAsrProvider().checkAvailability()];
 }

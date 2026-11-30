@@ -40,7 +40,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenProModal }
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
           OpenTalk turns spoken words into large, readable captions and speaks your typed or
-          quick-reply responses aloud — with explicit microphone controls and privacy-first
+          quick-reply responses aloud - with explicit microphone controls and privacy-first
           defaults.
         </p>
 
@@ -80,7 +80,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenProModal }
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
-      </section>
+
+        <div className="mt-5 flex items-center justify-between rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-xs dark:border-sky-800/60 dark:bg-sky-950/40">
+          <span className="flex items-center gap-1.5 font-bold text-sky-900 dark:text-sky-200">
+            <span>Browser Speech Recognition</span>
+          </span>
+          <span className="text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+            Browser support required · Chrome recommended
+          </span>
+        </div>      </section>
 
       {/* Quick Navigation Cards */}
       <section aria-label="Quick navigation" className="grid gap-3 sm:grid-cols-2">
@@ -115,7 +123,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenProModal }
             <div>
               <div className="text-base font-bold">Display, Voice & Privacy</div>
               <div className="text-xs text-slate-500 dark:text-slate-400">
-                Caption size, high contrast, TTS voice & ASR provider
+                Caption size, high contrast, TTS voice & speech settings
               </div>
             </div>
           </div>
@@ -156,7 +164,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenProModal }
                     {conv.messages[0]?.text ?? 'Conversation'}
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {new Date(conv.startedAt).toLocaleString()} · {conv.messages.length} messages ·{' '}
+                    {new Date(conv.startedAt).toLocaleString()} | {conv.messages.length} messages |{' '}
                     {conv.language}
                   </p>
                 </div>
@@ -178,7 +186,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenProModal }
         <div className="flex items-center gap-3">
           <Sparkles className="h-5 w-5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
           <div>
-            <div className="text-sm font-bold">OpenTalk Pro — Future Roadmap</div>
+            <div className="text-sm font-bold">OpenTalk Pro - Future Roadmap</div>
             <div className="text-xs text-slate-600 dark:text-slate-300">
               Preview planned multi-speaker diarization and offline model capabilities (no billing active).
             </div>

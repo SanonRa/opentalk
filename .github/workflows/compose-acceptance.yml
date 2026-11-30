@@ -1,0 +1,59 @@
+# Copyright (c) 2026 Dorset Studios. All rights reserved.
+
+name: Compose acceptance
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose without an env file
+        run: docker compose config --quiet
+
+      - name: Build and start application
+        run: |
+          docker compose build
+          docker compose up --detach
+
+      - name: Verify OpenTalk response and health
+        shell: bash
+        run: |
+          set -euo pipefail
+          body_file="$(mktemp)"
+          trap 'rm -f "$body_file"' EXIT
+
+          ready=0
+          for attempt in $(seq 1 45); do
+            status="$(curl -sS -o "$body_file" -w '%{http_code}' http://localhost:8080/ || true)"
+            if [ "$status" = "200" ]; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          test "$ready" = "1"
+          grep -Eiq '<title[^>]*>[^<]*OpenTalk[^<]*</title>' "$body_file"
+          grep -Eq '/assets/[^"]+\.js' "$body_file"
+
+          container_id="$(docker compose ps -q web)"
+          test -n "$container_id"
+          for attempt in $(seq 1 20); do
+            health="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$container_id")"
+            [ "$health" = "healthy" ] && exit 0
+            sleep 2
+          done
+          echo "Compose web container did not become healthy (status: $health)" >&2
+          exit 1
+
+      - name: Stop Compose stack
+        if: always()
+        run: docker compose down --remove-orphans

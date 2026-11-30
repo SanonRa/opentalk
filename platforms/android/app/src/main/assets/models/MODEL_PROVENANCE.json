@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.4.2",
+  "distribution_architecture": "ONE_TIME_USER_DOWNLOAD_TO_APP_PRIVATE_STORAGE",
+  "bundled_in_apk": false,
+  "app_private_storage_dir": "filesDir/models/",
+  "upstream_repository": "https://huggingface.co/ggerganov/whisper.cpp",
+  "upstream_license": "MIT",
+  "pinned_commit": "f281eb45af861ab5e5297d23694b7d46e090c02c",
+  "pinned_commit_url": "https://huggingface.co/ggerganov/whisper.cpp/commit/f281eb45af861ab5e5297d23694b7d46e090c02c",
+  "whisper_cpp_runtime": {
+    "repository": "https://github.com/ggml-org/whisper.cpp",
+    "pinned_commit": "233fe1fc9b48a09e361d3594520838ca266537fe",
+    "whisper_cpp_version": "1.7.4",
+    "ggml_version": "0.9.4",
+    "min_production_model_bytes": 26214400
+  },
+  "selection_status": "PROVISIONAL_PENDING_BENCHMARK",
+  "selected_model": null,
+  "selection_policy": "Select ggml-tiny-q5_1 only if it meets WER <= 0.15, peak RSS <= 512 MB, and latency <= 15,000 ms on jfk.wav; select ggml-base-q5_1 only if Tiny fails and Base passes; select neither if both fail. Neither model is marked recommended until scripts/benchmark_multilingual_q5_1.py succeeds. Indic accuracy is not claimed without corresponding Indic audio fixtures.",
+  "models": [
+    {
+      "id": "ggml-tiny-q5_1",
+      "display_name": "Whisper Tiny Multilingual (Q5_1)",
+      "filename": "ggml-tiny-q5_1.bin",
+      "multilingual": true,
+      "quantization": "Q5_1",
+      "recommended": false,
+      "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/f281eb45af861ab5e5297d23694b7d46e090c02c/ggml-tiny-q5_1.bin",
+      "expected_bytes": 32152673,
+      "expected_sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+      "magic_hex": "0x67676d6c",
+      "benchmark_status": "PENDING_WORKSTATION_EXECUTION"
+    },
+    {
+      "id": "ggml-base-q5_1",
+      "display_name": "Whisper Base Multilingual (Q5_1)",
+      "filename": "ggml-base-q5_1.bin",
+      "multilingual": true,
+      "quantization": "Q5_1",
+      "recommended": false,
+      "download_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/f281eb45af861ab5e5297d23694b7d46e090c02c/ggml-base-q5_1.bin",
+      "expected_bytes": 59707625,
+      "expected_sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+      "magic_hex": "0x67676d6c",
+      "benchmark_status": "PENDING_WORKSTATION_EXECUTION"
+    }
+  ],
+  "supported_opentalk_languages": [
+    "en-IN", "en-US", "en-GB", "hi-IN", "te-IN", "ta-IN", "kn-IN", "mr-IN", "bn-IN"
+  ],
+  "verification_note": "Remote sandbox VM has outbound internet disabled. Run python3 scripts/benchmark_multilingual_q5_1.py --test-bin <bin> --jfk-wav client/android/app/src/androidTest/assets/jfk.wav on workstation/WSL2 to download both pinned Q5_1 models into release-assets/models/ and record comparative WER, latency, and peak RSS before marking a recommended model."
+}

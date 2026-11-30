@@ -1,6 +1,6 @@
 // Copyright (c) 2026. All rights reserved.
 
-export type AsrProviderMode = 'cloud-auto' | 'cloud-sarvam' | 'cloud-deepgram' | 'browser-fallback';
+export type AsrProviderMode = 'browser-speech';
 
 export type AsrConnectionState =
   | 'idle'
@@ -21,12 +21,9 @@ export interface AsrTranscriptEvent {
 
 export interface AsrErrorEvent {
   code:
-    | 'PROVIDER_UNCONFIGURED'
     | 'PERMISSION_DENIED'
     | 'UNSUPPORTED_BROWSER'
-    | 'AUTH_FAILED'
     | 'NETWORK_ERROR'
-    | 'UPSTREAM_ERROR'
     | 'SESSION_LIMIT'
     | 'UNKNOWN';
   message: string;
@@ -38,32 +35,10 @@ export interface AsrProviderAvailability {
   available: boolean;
   label: string;
   description: string;
-  isCloud: boolean;
-  requiresInternet: boolean;
   reasonIfUnavailable?: string;
 }
 
-export interface BackendProviderInfo {
-  id: 'sarvam' | 'deepgram';
-  name: string;
-  configured: boolean;
-  streaming: boolean;
-  supportedLanguages: string[];
-  model: string;
-  notes: string;
-}
-
-export interface BackendProvidersResponse {
-  defaultProvider: 'sarvam' | 'deepgram' | null;
-  anyCloudConfigured: boolean;
-  providers: BackendProviderInfo[];
-  privacyNotice: string;
-}
-
-export interface AsrStartConfig {
-  language: string;
-  preferredCloudProvider?: 'auto' | 'sarvam' | 'deepgram';
-}
+export interface AsrStartConfig { language: string }
 
 export interface AsrProviderListeners {
   onPartialResult: (event: AsrTranscriptEvent) => void;
@@ -81,7 +56,6 @@ export interface AsrProviderListeners {
 export interface AsrProvider {
   readonly id: AsrProviderMode;
   readonly displayName: string;
-  readonly isCloud: boolean;
 
   checkAvailability(): Promise<AsrProviderAvailability>;
   start(config: AsrStartConfig, listeners: AsrProviderListeners): Promise<void>;

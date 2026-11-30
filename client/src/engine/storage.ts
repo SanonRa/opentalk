@@ -28,6 +28,8 @@ export function loadSettings(): AppSettings {
   return {
     ...DEFAULT_SETTINGS,
     ...stored,
+    // Browser Speech is the only recognition provider in the static web release.
+    asrProviderMode: 'browser-speech',
     tts: {
       ...DEFAULT_SETTINGS.tts,
       ...(stored.tts ?? {}),

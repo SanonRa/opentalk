@@ -35,7 +35,6 @@ export type ConversationAction =
   | { type: 'ERROR_CLEARED' }
   | { type: 'TOGGLE_ROTATED_VIEW' }
   | { type: 'SET_LANGUAGE'; language: string }
-  | { type: 'SET_PROVIDER_META'; providerMode: AsrProviderMode; providerLabel: string }
   | { type: 'SET_VAD_SPEAKING'; speaking: boolean };
 
 export function createInitialConversationState(
@@ -50,14 +49,7 @@ export function createInitialConversationState(
     phaseBeforeTts: 'idle',
     connectionState: 'idle',
     activeProviderMode: providerMode,
-    activeProviderLabel:
-      providerMode === 'browser-fallback'
-        ? 'Browser Speech Fallback'
-        : providerMode === 'cloud-sarvam'
-          ? 'Cloud Proxy — Sarvam AI'
-          : providerMode === 'cloud-deepgram'
-            ? 'Cloud Proxy — Deepgram'
-            : 'Cloud Proxy (Auto)',
+    activeProviderLabel: 'Browser Speech',
     language,
     livePartialCaption: '',
     messages: [],
@@ -235,12 +227,6 @@ export function conversationReducer(
         language: action.language,
       };
 
-    case 'SET_PROVIDER_META':
-      return {
-        ...state,
-        activeProviderMode: action.providerMode,
-        activeProviderLabel: action.providerLabel,
-      };
 
     case 'SET_VAD_SPEAKING':
       return {

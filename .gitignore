@@ -1,33 +1,23 @@
-# Copyright (c) 2026. All rights reserved.
+# Copyright (c) 2026 Dorset Studios. All rights reserved.
 
-# Dependencies
 node_modules/
-client/node_modules/
-server/node_modules/
-
-# Build outputs
-client/dist/
-server/dist/
-
-# Environment & secrets
+**/node_modules/
+**/dist/
+**/build/
+**/.gradle/
+**/.cxx/
+**/local.properties
 .env
-.env.local
 .env.*.local
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
+!.env.example
 *.log
-
-# OS & editor files
+coverage/
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
-*.swp
-*.swo
+.vscode/
+*.tsbuildinfo
 
-# Coverage & temp
-coverage/
-tmp/
+/artifacts/
+
+client/vite.config.d.ts

@@ -24,7 +24,7 @@ export const MicStatusBanner: React.FC = () => {
     case 'starting':
       bgClass = 'bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-100';
       icon = <RefreshCw className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />;
-      label = 'Connecting microphone and speech service…';
+      label = 'Starting Browser Speech…';
       break;
     case 'listening':
       bgClass = 'bg-emerald-600 text-white';
@@ -34,7 +34,7 @@ export const MicStatusBanner: React.FC = () => {
           <span className="relative inline-flex h-3 w-3 rounded-full bg-white" />
         </span>
       );
-      label = `Listening (${state.language}) — ${state.activeProviderLabel}`;
+      label = 'Listening via Browser Speech';
       break;
     case 'paused':
       bgClass = 'bg-amber-500 text-slate-950';
@@ -54,9 +54,11 @@ export const MicStatusBanner: React.FC = () => {
     case 'error':
       bgClass = 'bg-rose-600 text-white';
       icon = <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />;
-      label = state.lastError?.code === 'PROVIDER_UNCONFIGURED'
-        ? 'Cloud speech provider not configured — see details below'
-        : 'Transcription interrupted — microphone stopped';
+      label = state.lastError?.code === 'UNSUPPORTED_BROWSER'
+        ? 'Speech recognition is unavailable in this browser — try Chrome'
+        : state.lastError?.code === 'PERMISSION_DENIED'
+          ? 'Microphone permission was denied — allow microphone access and try again'
+          : 'Transcription interrupted — microphone stopped';
       break;
     case 'ended':
       bgClass = 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200';

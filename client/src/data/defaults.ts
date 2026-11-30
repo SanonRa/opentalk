@@ -60,6 +60,10 @@ export const DEFAULT_TEMPLATES: QuickReplyTemplate[] = [
   },
 ];
 
+export function getInitialAsrProviderMode(): AppSettings['asrProviderMode'] {
+  return 'browser-speech';
+}
+
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   highContrast: false,
@@ -69,7 +73,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   captionBgColor: '#0f172a',
   useCustomCaptionColors: false,
   language: 'en-IN',
-  asrProviderMode: 'cloud-auto',
+  asrProviderMode: getInitialAsrProviderMode(),
   tts: {
     enabled: true,
     voiceURI: '',

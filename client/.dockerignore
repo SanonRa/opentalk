@@ -1,0 +1,7 @@
+# Docker build context
+node_modules
+npm-debug.log*
+dist
+coverage
+android
+*.tsbuildinfo

@@ -1,62 +1,18 @@
-// Copyright (c) 2026. All rights reserved.
-
 import React from 'react';
-import {
-  Sun,
-  Moon,
-  Contrast,
-  Volume2,
-  Shield,
-  RefreshCw,
-  Cloud,
-  Globe,
-} from 'lucide-react';
+import { Sun, Moon, Contrast, Volume2, Shield } from 'lucide-react';
 import { CAPTION_COLOR_PRESETS, SUPPORTED_LANGUAGES } from '../data/defaults';
 import { useOpenTalk } from '../engine/ConversationContext';
-import { AsrProviderMode } from '../types/asr';
 import { CaptionSize, UiTextSize } from '../types/settings';
 
 export const SettingsPage: React.FC = () => {
   const {
     settings,
     updateSettings,
-    providerAvailabilities,
-    backendStatus,
     availableVoices,
-    refreshProviderStatus,
     speakMessageAloud,
     clearAllHistory,
     history,
   } = useOpenTalk();
-
-  const providerOptions: Array<{
-    mode: AsrProviderMode;
-    title: string;
-    subtitle: string;
-  }> = [
-    {
-      mode: 'cloud-auto',
-      title: 'Cloud Proxy (Auto)',
-      subtitle: 'Uses Sarvam AI if configured, otherwise Deepgram via the OpenTalk backend.',
-    },
-    {
-      mode: 'cloud-sarvam',
-      title: 'Sarvam AI (Saaras v4)',
-      subtitle: 'Optimised for Indian English, Hindi, regional languages & Hinglish.',
-    },
-    {
-      mode: 'cloud-deepgram',
-      title: 'Deepgram (Nova-3)',
-      subtitle: 'Low-latency global streaming WebSocket STT.',
-    },
-    {
-      mode: 'browser-fallback',
-      title: 'Browser Speech Fallback (Web Speech API)',
-      subtitle:
-        'Prototype fallback without API keys. Best in Chrome/Edge; typically requires internet and routes audio through browser vendor servers.',
-    },
-  ];
-
   return (
     <div className="space-y-6">
       <div>
@@ -260,17 +216,7 @@ export const SettingsPage: React.FC = () => {
 
       {/* 2. Language & Speech Recognition Provider */}
       <section className="hc-card space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-lg font-bold">Language & Speech Recognition</h2>
-          <button
-            type="button"
-            onClick={() => void refreshProviderStatus()}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-300 px-3 text-xs font-bold dark:border-slate-700"
-          >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Check Status</span>
-          </button>
-        </div>
+        <h2 className="text-lg font-bold">Language &amp; Speech Recognition</h2>
 
         <div>
           <label htmlFor="settings-language" className="mb-1.5 block text-sm font-bold">
@@ -292,51 +238,12 @@ export const SettingsPage: React.FC = () => {
           </select>
         </div>
 
-        <div className="space-y-2.5">
-          <span className="block text-sm font-bold">Speech Recognition Provider</span>
-          {providerOptions.map((opt) => {
-            const avail = providerAvailabilities.find((p) => p.mode === opt.mode);
-            const selected = settings.asrProviderMode === opt.mode;
-            return (
-              <button
-                key={opt.mode}
-                type="button"
-                onClick={() =>
-                  updateSettings((prev) => ({ ...prev, asrProviderMode: opt.mode }))
-                }
-                className={`flex w-full items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition ${
-                  selected
-                    ? 'border-sky-600 bg-sky-50/70 dark:border-sky-400 dark:bg-sky-950/40'
-                    : 'border-slate-200 hover:border-slate-400 dark:border-slate-800'
-                }`}
-              >
-                <div className="flex items-start gap-2.5">
-                  {opt.mode === 'browser-fallback' ? (
-                    <Globe className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
-                  ) : (
-                    <Cloud className="mt-0.5 h-5 w-5 shrink-0 text-sky-500" aria-hidden="true" />
-                  )}
-                  <div>
-                    <div className="text-sm font-bold">{opt.title}</div>
-                    <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-                      {opt.subtitle}
-                    </p>
-                  </div>
-                </div>
-                <span
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                    avail?.available
-                      ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200'
-                      : 'bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200'
-                  }`}
-                >
-                  {avail?.available ? 'Available' : 'Unconfigured'}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+        <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-sm dark:border-sky-900 dark:bg-sky-950/30">
+          <div className="font-bold">Browser Speech (Web Speech API)</div>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            OpenTalk uses your browser&apos;s built-in speech recognition. Browser support and any network processing depend on the browser and its configuration. Chrome is recommended.
+          </p>
+        </div>      </section>
 
       {/* 3. Text-to-Speech (TTS) Preferences */}
       <section className="hc-card space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -456,8 +363,7 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         <p className="rounded-xl bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600 dark:bg-slate-950 dark:text-slate-300">
-          {backendStatus?.privacyNotice ??
-            'When a cloud ASR provider is active, live microphone audio is streamed through the OpenTalk backend to that provider for real-time transcription. OpenTalk never saves or persists raw audio.'}
+          Browser Speech is provided by your browser. Depending on browser settings, recognition may use an external speech service. OpenTalk stores only conversation text when you opt in to history.
         </p>
 
         <div className="flex items-center justify-between gap-4">

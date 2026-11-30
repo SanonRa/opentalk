@@ -9,11 +9,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {
-  AsrProvider,
-  AsrProviderAvailability,
-  BackendProvidersResponse,
-} from '../types/asr';
+import { AsrProvider } from '../types/asr';
 import {
   ConversationMessage,
   ConversationState,
@@ -21,11 +17,7 @@ import {
 } from '../types/conversation';
 import { AppSettings } from '../types/settings';
 import { QuickReplyTemplate } from '../types/template';
-import {
-  checkAllProvidersAvailability,
-  createAsrProvider,
-  fetchBackendProviders,
-} from '../services/asr';
+import { createAsrProvider } from '../services/asr';
 import { ttsService } from '../services/tts/SpeechSynthesisService';
 import {
   conversationReducer,
@@ -48,8 +40,6 @@ export interface OpenTalkContextValue {
   settings: AppSettings;
   templates: QuickReplyTemplate[];
   history: SavedConversation[];
-  providerAvailabilities: AsrProviderAvailability[];
-  backendStatus: BackendProvidersResponse | null;
   availableVoices: SpeechSynthesisVoice[];
 
   // Conversation controls
@@ -69,7 +59,6 @@ export interface OpenTalkContextValue {
 
   // Settings
   updateSettings: (updater: (prev: AppSettings) => AppSettings) => void;
-  refreshProviderStatus: () => Promise<void>;
 
   // Templates CRUD
   addTemplate: (text: string, category?: QuickReplyTemplate['category']) => void;
@@ -92,10 +81,6 @@ export const OpenTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [templates, setTemplates] = useState<QuickReplyTemplate[]>(() => loadTemplates());
   const [history, setHistory] = useState<SavedConversation[]>(() => loadHistory());
-  const [providerAvailabilities, setProviderAvailabilities] = useState<AsrProviderAvailability[]>(
-    []
-  );
-  const [backendStatus, setBackendStatus] = useState<BackendProvidersResponse | null>(null);
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>(() =>
     ttsService.getVoices()
   );
@@ -111,19 +96,6 @@ export const OpenTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const settingsRef = useRef<AppSettings>(settings);
   settingsRef.current = settings;
   const echoResumeTimerRef = useRef<number | null>(null);
-
-  const refreshProviderStatus = useCallback(async () => {
-    const [backend, list] = await Promise.all([
-      fetchBackendProviders(),
-      checkAllProvidersAvailability(),
-    ]);
-    setBackendStatus(backend);
-    setProviderAvailabilities(list);
-  }, []);
-
-  useEffect(() => {
-    void refreshProviderStatus();
-  }, [refreshProviderStatus]);
 
   useEffect(() => {
     const syncVoices = () => setAvailableVoices(ttsService.getVoices());
@@ -176,7 +148,7 @@ export const OpenTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       providerRef.current = null;
     }
 
-    const provider = createAsrProvider(currentSettings.asrProviderMode);
+    const provider = createAsrProvider();
     providerRef.current = provider;
 
     dispatch({
@@ -190,12 +162,6 @@ export const OpenTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     await provider.start(
       {
         language: currentSettings.language,
-        preferredCloudProvider:
-          currentSettings.asrProviderMode === 'cloud-sarvam'
-            ? 'sarvam'
-            : currentSettings.asrProviderMode === 'cloud-deepgram'
-              ? 'deepgram'
-              : 'auto',
       },
       {
         onPartialResult: (evt) => {
@@ -390,21 +356,6 @@ export const OpenTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (next.language !== prev.language) {
         dispatch({ type: 'SET_LANGUAGE', language: next.language });
       }
-      if (next.asrProviderMode !== prev.asrProviderMode) {
-        const label =
-          next.asrProviderMode === 'browser-fallback'
-            ? 'Browser Speech Fallback'
-            : next.asrProviderMode === 'cloud-sarvam'
-              ? 'Cloud Proxy — Sarvam AI'
-              : next.asrProviderMode === 'cloud-deepgram'
-                ? 'Cloud Proxy — Deepgram'
-                : 'Cloud Proxy (Auto)';
-        dispatch({
-          type: 'SET_PROVIDER_META',
-          providerMode: next.asrProviderMode,
-          providerLabel: label,
-        });
-      }
       return next;
     });
   }, []);
@@ -478,8 +429,6 @@ export const OpenTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         settings,
         templates,
         history,
-        providerAvailabilities,
-        backendStatus,
         availableVoices,
         startListening,
         pauseListening,
@@ -493,7 +442,6 @@ export const OpenTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         speakMessageAloud,
         stopSpeakingTts,
         updateSettings,
-        refreshProviderStatus,
         addTemplate,
         updateTemplate,
         deleteTemplate,
