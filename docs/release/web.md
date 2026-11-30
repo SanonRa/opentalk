@@ -13,3 +13,9 @@ The production release archive contains the built runtime files and release mani
 ## Separate Android application
 
 Android Stage 1.4.4 is a distinct native application project under platforms/android. It uses native whisper.cpp through JNI. It is not the recognition implementation served by the web Compose service and does not establish the web app's speech behavior.
+
+## Audit verification (30 November 2026)
+
+In the isolated audit checkout based on release commit 20f7ec111ecc2bfdedd2332f46b9f901fa4aac26, the final verification used Node v24.22.3 with npm 10.9.3. npm ci, npm run typecheck, npm test (13/13), npm run build (Vite 6.4.6), and npm run test:e2e (10/10) passed under Node 24. The workstation default Node v22.20.0 also satisfies Vitest 5.1.2 engines and passed the same checks earlier. The Playwright speech-recognition and speech-synthesis cases use browser API mocks. A local static preview returned HTTP 200 for the app shell and its referenced JavaScript bundle. npm audit --omit=dev reported zero production dependency findings; the full development-tree audit reported five findings including critical tar@6.2.1. See third-party-notices.md for the tested but rejected override and remaining risk.
+
+Docker Compose runtime acceptance was not run locally because Docker/Podman are unavailable and WSL reports access denied. The YAML file parsed, but this is not equivalent to docker compose config or a container test. The public Compose acceptance run for the baseline release commit 20f7ec1 succeeded on main (https://github.com/SanonRa/opentalk/actions/runs/46414671522) before these audit-branch changes. This audit branch has not been pushed, so its updated workflow has not run in CI. The local HTTP preview is not Compose acceptance.

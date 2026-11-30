@@ -1,0 +1,17 @@
+.git
+.github
+**/node_modules
+**/dist
+**/build
+**/.gradle
+**/.cxx
+**/local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+**/google-services.json
+artifacts
+coverage
+*.log

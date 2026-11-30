@@ -1,4 +1,5 @@
-// Copyright (c) 2026. All rights reserved.
+// Copyright (c) 2026 Dorset Studios for OpenTalk-authored changes only.
+// This file includes code derived from LiveBard; upstream rights and licence are unestablished. See docs/release/third-party-notices.md.
 package com.dorsetstudios.opentalk.whisper;
 
 import java.util.Arrays;

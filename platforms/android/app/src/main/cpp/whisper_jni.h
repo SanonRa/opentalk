@@ -1,4 +1,5 @@
-// Copyright (c) 2026. All rights reserved.
+// Copyright (c) 2026 Dorset Studios for OpenTalk-authored changes only.
+// This file includes code derived from LiveBard; upstream rights and licence are unestablished. See docs/release/third-party-notices.md.
 // Derived from LiveBard reference whisper_jni.h with multilingual language parameterization for OpenTalk.
 
 #ifndef OPENTALK_WHISPER_JNI_H

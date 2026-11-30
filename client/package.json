@@ -2,7 +2,7 @@
   "name": "opentalk-client",
   "version": "0.1.0",
   "private": true,
-  "description": "OpenTalk Phase 1 accessible voice-first two-way communication web application",
+  "description": "OpenTalk Round 2 static Browser Speech accessibility web application",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -38,6 +38,6 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=18.18.0"
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
   }
 }

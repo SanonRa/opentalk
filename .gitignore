@@ -8,8 +8,11 @@ node_modules/
 **/.cxx/
 **/local.properties
 .env
-.env.*.local
+.env.*
 !.env.example
+*.jks
+*.keystore
+**/google-services.json
 *.log
 coverage/
 .DS_Store

@@ -14,7 +14,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js 24 LTS
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install and test web application
+        working-directory: client
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npx playwright install --with-deps chromium
+          npm run test:e2e
 
       - name: Validate Compose without an env file
         run: docker compose config --quiet
@@ -44,6 +60,10 @@ jobs:
           grep -Eiq '<title[^>]*>[^<]*OpenTalk[^<]*</title>' "$body_file"
           grep -Eq '/assets/[^"]+\.js' "$body_file"
 
+          asset_path="$(grep -Eo '/assets/[^"]+\.js' "$body_file" | head -n 1)"
+          test -n "$asset_path"
+          curl --fail --silent --show-error "http://localhost:8080${asset_path}" -o /dev/null
+
           container_id="$(docker compose ps -q web)"
           test -n "$container_id"
           for attempt in $(seq 1 20); do
@@ -53,6 +73,10 @@ jobs:
           done
           echo "Compose web container did not become healthy (status: $health)" >&2
           exit 1
+
+      - name: Verify app mount in Chromium against Docker service
+        working-directory: client
+        run: OPENTALK_URL=http://localhost:8080 npx playwright test --config=e2e/playwright.config.ts e2e/tests/dockerAcceptance.spec.ts
 
       - name: Stop Compose stack
         if: always()
