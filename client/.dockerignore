@@ -1,7 +1,14 @@
 # Docker build context
-node_modules
+.git
+node_modules/
 npm-debug.log*
-dist
-coverage
-android
+dist/
+coverage/
+android/
 *.tsbuildinfo
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
